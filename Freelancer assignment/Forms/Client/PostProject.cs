@@ -55,7 +55,6 @@ namespace Freelancer.forms.client
                 return;
             }
 
-            // Create project object
             Project project = new Project
             {
                 ClientUsername = username,
@@ -67,7 +66,6 @@ namespace Freelancer.forms.client
                 Status = "Active"
             };
 
-            // Save project
             ProjectRepository.AddProject(project);
 
             MessageBox.Show("Project posted successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -80,6 +78,37 @@ namespace Freelancer.forms.client
         }
 
         private void labelDeadline_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+            ClientProfile profileForm = new ClientProfile(username);
+            profileForm.Show();
+            this.Hide();
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Already on Post Project.", "Info", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void label5_Click(object sender, EventArgs e)
+        {
+            ClientDashboard clientDashboard = new ClientDashboard(username);
+            clientDashboard.Show();
+            this.Hide();
+        }
+
+        private void label4_Click(object sender, EventArgs e)
+        {
+            Login login = new Login();
+            login.Show();
+            this.Hide();
+        }
+
+        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
 
         }

@@ -3,15 +3,19 @@ using System.Drawing;
 using System.Windows.Forms;
 using Freelancer.forms.freelancer;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
 namespace Freelancer.forms.freelancer
 {
     public partial class AvailableProjects : Form
     {
+        private string username;
+
         public AvailableProjects()
         {
             InitializeComponent();
             LoadAvailableProjects();
+            this.username = username;
         }
 
         private void AvailableProjects_Load(object sender, EventArgs e)
@@ -107,22 +111,20 @@ namespace Freelancer.forms.freelancer
         }
         private void label6_Click(object sender, EventArgs e)
         {
-            this.Hide();
-            AvailableProjects availableProjects = new AvailableProjects();
-            availableProjects.Show();
+            MessageBox.Show("Already on Available Project.", "Info", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         private void label5_Click(object sender, EventArgs e)
         {
-            this.Hide();
-            FreelancerDashboard dashboard = new FreelancerDashboard();
+            FreelancerDashboard dashboard = new FreelancerDashboard(username);
             dashboard.Show();
+            this.Hide();
         }
 
         private void label4_Click(object sender, EventArgs e)
         {
-            this.Hide();
-            Login login = new Login();
+            Login login = new Login();  
             login.Show();
+            this.Hide();
         }
         private void panel1_Paint(object sender, PaintEventArgs e)
         {

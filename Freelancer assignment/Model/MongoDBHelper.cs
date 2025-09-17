@@ -2,15 +2,13 @@
 using MongoDB.Bson;
 using MongoDB.Driver;
 
-public class MongoDBHelper : IDisposable
+public class MongoDBHelper
 {
     private IMongoDatabase database;
-    private MongoClient client;
-    private bool disposed = false;
 
     public MongoDBHelper()
     {
-        client = new MongoClient("mongodb://localhost:27017");
+        var client = new MongoClient("mongodb://localhost:27017"); 
         database = client.GetDatabase("freelancer");
     }
 
@@ -27,19 +25,5 @@ public class MongoDBHelper : IDisposable
         };
 
         collection.InsertOne(document);
-    }
-
-    public void Dispose()
-    {
-        Dispose(true);
-        GC.SuppressFinalize(this);
-    }
-
-    protected virtual void Dispose(bool disposing)
-    {
-        if (!disposed)
-        {
-            disposed = true;
-        }
     }
 }

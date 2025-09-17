@@ -1,17 +1,18 @@
 ﻿using System;
+using System.Security.Cryptography;
+using System.Text;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using Freelancer.forms.client;
 using Freelancer.forms.freelancer;
+using MongoDB.Bson;
 using MongoDB.Driver;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.Button;
 
 namespace Freelancer
 {
     public partial class Registration : Form
     {
-        private IMongoCollection<User> usersCollection;
+        private IMongoCollection<AppUser> usersCollection;
 
         public Registration()
         {
@@ -23,7 +24,7 @@ namespace Freelancer
         {
             var client = new MongoClient("mongodb://localhost:27017");
             var database = client.GetDatabase("freelancer");
-            usersCollection = database.GetCollection<User>("vaishnavi");
+            usersCollection = database.GetCollection<AppUser>("vaishnavi");
         }
 
         private async void button1_Click(object sender, EventArgs e)
@@ -42,7 +43,7 @@ namespace Freelancer
 
             if (!IsValidPassword(password))
             {
-                MessageBox.Show("Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, and one digit.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Password must be at least 8 characters long and contain uppercase, lowercase, and a digit.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -54,33 +55,35 @@ namespace Freelancer
 
             if (!isFreelancer && !isClient)
             {
-                MessageBox.Show("Please select either Freelancer or Client.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Please select Freelancer or Client.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            var filter = Builders<AppUser>.Filter.Eq(u => u.Username, username) | Builders<AppUser>.Filter.Eq(u => u.Email, email);
+            var existingUser = await usersCollection.Find(filter).FirstOrDefaultAsync();
+            if (existingUser != null)
+            {
+                MessageBox.Show("Username or Email already exists.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
             try
             {
-                var newUser = new User
+                var newUser = new AppUser
                 {
                     Username = username,
-                    Password = password,
                     Email = email,
-                    Role = isFreelancer ? "freelancer" : "client"
+                    PasswordHash = ComputeHash(password),
+                    Role = isFreelancer ? "freelancer" : "client",
+                    CreatedAt = DateTime.Now
                 };
 
                 await usersCollection.InsertOneAsync(newUser);
                 MessageBox.Show("Registration successful!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 if (isClient)
-                {
-                    ClientDashboard clientDashboard = new ClientDashboard(username);
-                    clientDashboard.Show();
-                }
-                else if (isFreelancer)
-                {
-                    FreelancerDashboard freelancerDashboard = new FreelancerDashboard();
-                    freelancerDashboard.Show();
-                }
+                    new ClientDashboard(username).Show();
+                else
+                    new FreelancerDashboard(username).Show();
 
                 this.Hide();
             }
@@ -102,44 +105,38 @@ namespace Freelancer
             return regex.IsMatch(email);
         }
 
-        private void textBox1_TextChanged(object sender, EventArgs e)
+        private string ComputeHash(string input)
         {
-
+            using (SHA256 sha256 = SHA256.Create())
+            {
+                byte[] bytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(input));
+                StringBuilder sb = new StringBuilder();
+                foreach (var b in bytes)
+                    sb.Append(b.ToString("x2"));
+                return sb.ToString();
+            }
         }
 
-        private void Registration_Load(object sender, EventArgs e)
+        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-
-        }
-
-        private void panel1_Paint(object sender, PaintEventArgs e)
-        {
-
+            this.Close();
+            Login login = new Login();
+            login.Show();
         }
 
         private void radioButton2_CheckedChanged(object sender, EventArgs e)
         {
 
         }
-
-        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
-        {
-            this.Hide();
-            Login login = new Login();
-            login.Show();
-        }
-
-        private void pictureBox1_Click(object sender, EventArgs e)
-        {
-
-        }
     }
 
-    public class User
+    public class AppUser
     {
+        public ObjectId Id { get; set; }
         public string Username { get; set; }
-        public string Password { get; set; }
         public string Email { get; set; }
+        public string PasswordHash { get; set; }
         public string Role { get; set; }
+        public DateTime CreatedAt { get; set; }
     }
 }

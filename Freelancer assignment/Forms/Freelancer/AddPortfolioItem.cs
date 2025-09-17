@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Windows.Forms.VisualStyles;
+using Freelancer.forms.freelancer;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace Freelancer.forms.client
@@ -60,5 +61,20 @@ namespace Freelancer.forms.client
         {
 
         }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+            FreelancerBids freelancerBids = new FreelancerBids("");
+            freelancerBids.Show();
+            this.Hide();
+        }
+
+        private void label4_Click(object sender, EventArgs e)
+        {
+            Login login = new Login();
+            login.Show();
+            this.Hide();
+        }
+        
     }
 }

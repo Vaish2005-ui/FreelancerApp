@@ -156,6 +156,12 @@
     <Compile Include="Forms\Authentication\Registration.Designer.cs">
       <DependentUpon>Registration.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\Authentication\Resetpassword.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Authentication\Resetpassword.Designer.cs">
+      <DependentUpon>Resetpassword.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\Client\ClientDashboard.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -210,6 +216,7 @@
     <Compile Include="Forms\Freelancer\FreelancerProfile.Designer.cs">
       <DependentUpon>FreelancerProfile.cs</DependentUpon>
     </Compile>
+    <Compile Include="Model\AppUser.cs" />
     <Compile Include="Model\Freelance.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -226,6 +233,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Authentication\Registration.resx">
       <DependentUpon>Registration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Authentication\Resetpassword.resx">
+      <DependentUpon>Resetpassword.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Client\ClientDashboard.resx">
       <DependentUpon>ClientDashboard.cs</DependentUpon>
@@ -253,6 +263,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Freelancer\FreelancerProfile.resx">
       <DependentUpon>FreelancerProfile.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Model\AppUser.resx">
+      <DependentUpon>AppUser.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Model\MongoDBHelper.resx">
       <DependentUpon>MongoDBHelper.cs</DependentUpon>

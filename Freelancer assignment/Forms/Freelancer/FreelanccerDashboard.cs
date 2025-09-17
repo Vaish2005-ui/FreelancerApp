@@ -1,16 +1,16 @@
 ﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
-using Freelancer.forms.freelancer;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace Freelancer.forms.freelancer
 {
     public partial class FreelancerDashboard : Form
     {
-        public FreelancerDashboard()
+        private string username;
+        public FreelancerDashboard(string username)
         {
             InitializeComponent();
+            this.username = username;
         }
 
         private void LoadFreelancerDashboard()
@@ -21,38 +21,36 @@ namespace Freelancer.forms.freelancer
             comboBox1.SelectedIndex = 0;
             comboBox1_SelectedIndexChanged(null, null);
         }
+
         private void labelWelcome_Click(object sender, EventArgs e)
         {
-
+            labelWelcome.Text = $"Welcome, {username}";
         }
 
         private void label2_Click(object sender, EventArgs e)
         {
+            FreelancerProfile profile = new FreelancerProfile();
+            profile.Show();
             this.Hide();
-            FreelancerProfile freelancerProfile = new FreelancerProfile();
-            freelancerProfile.Show();
         }
 
         private void label1_Click(object sender, EventArgs e)
         {
+            FreelancerBids bids = new FreelancerBids(username);
+            bids.Show();
             this.Hide();
-            string Username = "";
-            FreelancerBids freelancerBids = new FreelancerBids(Username);
-            freelancerBids.Show();
         }
 
         private void label6_Click(object sender, EventArgs e)
         {
-            this.Hide();
             AvailableProjects availableProjects = new AvailableProjects();
             availableProjects.Show();
+            this.Hide();
         }
 
         private void label5_Click(object sender, EventArgs e)
         {
-            this.Hide();
-            Login login = new Login();
-            login.Show();
+            MessageBox.Show("Already on Dashboard.", "Info", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
@@ -64,6 +62,7 @@ namespace Freelancer.forms.freelancer
             else
                 ApplyTheme(Color.White, Color.Black, Color.White);
         }
+
         private void ApplyTheme(Color formBackColor, Color foreColor, Color inputBackColor)
         {
             this.BackColor = formBackColor;
@@ -73,7 +72,7 @@ namespace Freelancer.forms.freelancer
 
         private void ApplyThemeToControl(Control ctrl, Color formBackColor, Color foreColor, Color inputBackColor)
         {
-            if (ctrl is System.Windows.Forms.TextBox || ctrl is System.Windows.Forms.ComboBox || ctrl is System.Windows.Forms.DataGridView)
+            if (ctrl is TextBox || ctrl is ComboBox || ctrl is DataGridView)
             {
                 ctrl.BackColor = inputBackColor;
                 ctrl.ForeColor = foreColor;
@@ -90,7 +89,14 @@ namespace Freelancer.forms.freelancer
 
         private void FreelancerDashboard_Load(object sender, EventArgs e)
         {
+            labelWelcome.Text = $"Welcome, {username}";
+        }
 
+        private void label4_Click(object sender, EventArgs e)
+        {
+            Login login = new Login();  
+            login.Show();
+            this.Hide();
         }
     }
 }

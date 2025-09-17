@@ -141,7 +141,7 @@ namespace Freelancer.forms.client
             this.tabPageBids.Controls.Add(this.dataGridViewBids);
             this.tabPageBids.Location = new System.Drawing.Point(4, 29);
             this.tabPageBids.Name = "tabPageBids";
-            this.tabPageBids.Size = new System.Drawing.Size(742, 367);
+            this.tabPageBids.Size = new System.Drawing.Size(172, 367);
             this.tabPageBids.TabIndex = 1;
             this.tabPageBids.Text = "Bids";
             // 
@@ -182,7 +182,7 @@ namespace Freelancer.forms.client
             this.tabPageNotifications.Controls.Add(this.listBoxNotifications);
             this.tabPageNotifications.Location = new System.Drawing.Point(4, 29);
             this.tabPageNotifications.Name = "tabPageNotifications";
-            this.tabPageNotifications.Size = new System.Drawing.Size(742, 367);
+            this.tabPageNotifications.Size = new System.Drawing.Size(172, 367);
             this.tabPageNotifications.TabIndex = 2;
             this.tabPageNotifications.Text = "Notifications";
             // 
@@ -250,6 +250,7 @@ namespace Freelancer.forms.client
             this.comboBox1.Name = "comboBox1";
             this.comboBox1.Size = new System.Drawing.Size(130, 32);
             this.comboBox1.TabIndex = 12;
+            this.comboBox1.SelectedIndexChanged += new System.EventHandler(this.comboBox1_SelectedIndexChanged_1);
             // 
             // label9
             // 
@@ -304,7 +305,7 @@ namespace Freelancer.forms.client
             // ClientProfile
             // 
             this.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.ClientSize = new System.Drawing.Size(1256, 740);
+            this.ClientSize = new System.Drawing.Size(1302, 796);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.labelUsername);
             this.Controls.Add(this.pictureBoxProfile);

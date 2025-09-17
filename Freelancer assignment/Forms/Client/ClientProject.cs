@@ -47,7 +47,7 @@ namespace Freelancer.forms.client
             comboBox1.Items.Clear();
             comboBox1.Items.Add("Light");
             comboBox1.Items.Add("Dark");
-            comboBox1.SelectedIndex = 0;  // Default Light Mode
+            comboBox1.SelectedIndex = 0;  
 
             comboBox1_SelectedIndexChanged(null, null);
 
@@ -146,14 +146,16 @@ namespace Freelancer.forms.client
          
         private void label5_Click(object sender, EventArgs e)
         {
-            ClientDashboard clientDashboard = new ClientDashboard("");
+            ClientDashboard clientDashboard = new ClientDashboard(username);
             clientDashboard.Show();
             this.Hide();
         }
 
         private void label4_Click(object sender, EventArgs e)
         {
-
+            Login login = new Login();
+            login.Show();
+            this.Hide();
         }
     }
 }

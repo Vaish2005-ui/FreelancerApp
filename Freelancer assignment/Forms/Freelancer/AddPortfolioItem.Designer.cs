@@ -1,11 +1,14 @@
 ﻿using System;
 using System.Windows.Forms;
+using Freelancer.forms.freelancer;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
 namespace Freelancer.forms.client
 {
     partial class AddPortfolioItem
     {
         private System.ComponentModel.IContainer components = null;
+        private string username;
 
         protected override void Dispose(bool disposing)
         {
@@ -45,7 +48,6 @@ namespace Freelancer.forms.client
             this.dataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dataGridView1.Size = new System.Drawing.Size(800, 350);
             this.dataGridView1.TabIndex = 0;
-            this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
             // 
             // buttonApply
             // 
@@ -55,7 +57,6 @@ namespace Freelancer.forms.client
             this.buttonApply.Size = new System.Drawing.Size(144, 53);
             this.buttonApply.TabIndex = 1;
             this.buttonApply.Text = "Apply";
-            this.buttonApply.Click += new System.EventHandler(this.buttonApply_Click);
             // 
             // buttonRefresh
             // 
@@ -65,7 +66,6 @@ namespace Freelancer.forms.client
             this.buttonRefresh.Size = new System.Drawing.Size(132, 53);
             this.buttonRefresh.TabIndex = 2;
             this.buttonRefresh.Text = "Refresh Projects";
-            this.buttonRefresh.Click += new System.EventHandler(this.buttonRefresh_Click);
             // 
             // panel1
             // 
@@ -160,7 +160,7 @@ namespace Freelancer.forms.client
             this.label4.Size = new System.Drawing.Size(93, 31);
             this.label4.TabIndex = 3;
             this.label4.Text = "Logout";
-           
+            this.label4.Click += new System.EventHandler(this.label4_Click);
             // 
             // label2
             // 
@@ -202,7 +202,7 @@ namespace Freelancer.forms.client
             // AddPortfolioItem
             // 
             this.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.ClientSize = new System.Drawing.Size(1265, 649);
+            this.ClientSize = new System.Drawing.Size(1302, 796);
             this.Controls.Add(this.label7);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.dataGridView1);
@@ -239,25 +239,25 @@ namespace Freelancer.forms.client
 
         private System.Windows.Forms.PictureBox pictureBox1;
 
-        private void buttonApply_Click(object sender, EventArgs e) { }
-        private void buttonRefresh_Click(object sender, EventArgs e) { }
-        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e) { }
-        private void label1_Click(object sender, EventArgs e) 
-        {
-        
-        }
+       
         private void label2_Click(object sender, EventArgs e) 
         {
-        
+            FreelancerProfile profile = new FreelancerProfile();
+            profile.Show();
+            this.Hide();
         }
        
         private void label5_Click(object sender, EventArgs e) 
         {
-
+            FreelancerDashboard dashboard = new FreelancerDashboard(username);
+            dashboard.Show();
+            this.Hide();
         }
         private void label6_Click(object sender, EventArgs e) 
         {
-        
+            AvailableProjects availableProjects = new AvailableProjects();
+            availableProjects.Show();
+            this.Hide();
         }
         private void panel1_Paint(object sender, PaintEventArgs e) { }
         private void AvailableProjects_Load(object sender, EventArgs e) { }

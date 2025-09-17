@@ -1,11 +1,9 @@
 ﻿using System;
+using System.Security.Cryptography;
+using System.Text;
 using System.Windows.Forms;
 using Freelancer.forms.client;
 using Freelancer.forms.freelancer;
-using Freelancer.forms.client;
-using Freelancer.forms.freelancer;
-using MongoDB.Bson;
-using MongoDB.Bson.Serialization.Attributes;
 using MongoDB.Driver;
 
 namespace Freelancer
@@ -29,57 +27,47 @@ namespace Freelancer
 
         private async void button1_Click(object sender, EventArgs e)
         {
-            string username = textBox1.Text.Trim().ToLower();
+            string username = textBox1.Text.Trim();
             string password = textBox2.Text.Trim();
 
-            if (string.IsNullOrEmpty(username))
+            if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
             {
-                MessageBox.Show("Username cannot be empty", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Username and Password cannot be empty.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
-            if (string.IsNullOrEmpty(password))
+            string passwordHash = ComputeHash(password);
+
+            var filter = Builders<AppUser>.Filter.Eq(u => u.Username, username) &
+                         Builders<AppUser>.Filter.Eq(u => u.PasswordHash, passwordHash);
+
+            var user = await usersCollection.Find(filter).FirstOrDefaultAsync();
+
+            if (user != null)
             {
-                MessageBox.Show("Password cannot be empty", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
-            try
-            {
-                var user = await usersCollection.Find(u => u.Username == username).FirstOrDefaultAsync();
-
-                if (user != null)
-                {
-                    if (user.Password == password)
-                    {
-                        MessageBox.Show("Login successful!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                        if (user.Role == "Freelancer")
-                        {
-                            FreelancerDashboard dashboard = new FreelancerDashboard();
-                            dashboard.Show();
-                        }
-                        else if (user.Role == "Client")
-                        {
-                            ClientDashboard dashboard = new ClientDashboard(user.Username);
-                            dashboard.Show();
-                        }
-
-                        this.Hide();
-                    }
-                    else
-                    {
-                        MessageBox.Show("Incorrect password", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    }
-                }
+                MessageBox.Show("Login successful!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                if (user.Role == "freelancer")
+                    new FreelancerDashboard(username).Show();
                 else
-                {
-                    MessageBox.Show("Username not found", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
+                    new ClientDashboard(username).Show();
+
+                this.Hide();
             }
-            catch (Exception ex)
+            else
             {
-                MessageBox.Show($"Error connecting to database: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Invalid username or password.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private string ComputeHash(string input)
+        {
+            using (SHA256 sha256 = SHA256.Create())
+            {
+                byte[] bytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(input));
+                StringBuilder sb = new StringBuilder();
+                foreach (var b in bytes)
+                    sb.Append(b.ToString("x2"));
+                return sb.ToString();
             }
         }
 
@@ -90,36 +78,11 @@ namespace Freelancer
             this.Hide();
         }
 
-        private void Login_Load(object sender, EventArgs e)
+        private void linkLabel2_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-
+            ResetPassword resetPassword = new ResetPassword();
+            resetPassword.Show();
+            this.Hide();
         }
-    }
-
-    public class AppUser
-    {
-        [BsonId]
-        public ObjectId Id { get; set; }
-
-        [BsonElement("username")]
-        public string Username { get; set; }
-
-        [BsonElement("password")]
-        public string Password { get; set; }
-
-        [BsonElement("role")]
-        public string Role { get; set; }
-
-        [BsonElement("age")]
-        [BsonRepresentation(BsonType.Int32)]
-        public int Age { get; set; }
-    }
-}
-
-namespace Freelancer
-{
-    public partial class Registration : Form
-    {
-        // ...
     }
 }

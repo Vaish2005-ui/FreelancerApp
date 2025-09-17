@@ -81,6 +81,7 @@
             this.label6.Size = new System.Drawing.Size(194, 31);
             this.label6.TabIndex = 13;
             this.label6.Text = "Available Project";
+            this.label6.Click += new System.EventHandler(this.label6_Click);
             // 
             // label5
             // 
@@ -93,6 +94,7 @@
             this.label5.Size = new System.Drawing.Size(135, 31);
             this.label5.TabIndex = 9;
             this.label5.Text = "Dashboard";
+            this.label5.Click += new System.EventHandler(this.label5_Click);
             // 
             // label3
             // 
@@ -121,6 +123,7 @@
             this.comboBox1.Name = "comboBox1";
             this.comboBox1.Size = new System.Drawing.Size(130, 32);
             this.comboBox1.TabIndex = 12;
+            this.comboBox1.SelectedIndexChanged += new System.EventHandler(this.comboBox1_SelectedIndexChanged);
             // 
             // label9
             // 
@@ -144,6 +147,7 @@
             this.label4.Size = new System.Drawing.Size(93, 31);
             this.label4.TabIndex = 3;
             this.label4.Text = "Logout";
+            this.label4.Click += new System.EventHandler(this.label4_Click);
             // 
             // label2
             // 
@@ -156,6 +160,7 @@
             this.label2.Size = new System.Drawing.Size(82, 31);
             this.label2.TabIndex = 1;
             this.label2.Text = "Profile";
+            this.label2.Click += new System.EventHandler(this.label2_Click);
             // 
             // label1
             // 
@@ -168,6 +173,7 @@
             this.label1.Size = new System.Drawing.Size(58, 31);
             this.label1.TabIndex = 0;
             this.label1.Text = "Bids";
+            this.label1.Click += new System.EventHandler(this.label1_Click);
             // 
             // button2
             // 
@@ -178,7 +184,6 @@
             this.button2.TabIndex = 25;
             this.button2.Text = "Remove Item";
             this.button2.UseVisualStyleBackColor = true;
-            this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
             // button1
             // 
@@ -290,7 +295,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.ClientSize = new System.Drawing.Size(1290, 743);
+            this.ClientSize = new System.Drawing.Size(1302, 796);
             this.Controls.Add(this.button2);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.dataGridView1);
@@ -302,7 +307,6 @@
             this.Controls.Add(this.panel1);
             this.Name = "FreelancerProfile";
             this.Text = "FreelancerProfile";
-            this.Load += new System.EventHandler(this.FreelancerProfile_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();

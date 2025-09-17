@@ -198,7 +198,7 @@
             // AvailableProjects
             // 
             this.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.ClientSize = new System.Drawing.Size(1265, 649);
+            this.ClientSize = new System.Drawing.Size(1302, 796);
             this.Controls.Add(this.label7);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.dataGridView1);

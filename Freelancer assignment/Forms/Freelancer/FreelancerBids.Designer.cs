@@ -55,7 +55,6 @@
             this.dgvAvailableProjects.RowTemplate.Height = 28;
             this.dgvAvailableProjects.Size = new System.Drawing.Size(800, 200);
             this.dgvAvailableProjects.TabIndex = 0;
-            this.dgvAvailableProjects.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvAvailableProjects_CellContentClick);
             // 
             // textBoxBidAmount
             // 
@@ -64,7 +63,6 @@
             this.textBoxBidAmount.Name = "textBoxBidAmount";
             this.textBoxBidAmount.Size = new System.Drawing.Size(200, 34);
             this.textBoxBidAmount.TabIndex = 1;
-            this.textBoxBidAmount.TextChanged += new System.EventHandler(this.textBoxBidAmount_TextChanged);
             // 
             // textBoxProposal
             // 
@@ -74,7 +72,6 @@
             this.textBoxProposal.Name = "textBoxProposal";
             this.textBoxProposal.Size = new System.Drawing.Size(400, 80);
             this.textBoxProposal.TabIndex = 2;
-            this.textBoxProposal.TextChanged += new System.EventHandler(this.textBoxProposal_TextChanged);
             // 
             // buttonSubmitBid
             // 
@@ -106,7 +103,6 @@
             this.labelAvailableProjects.Size = new System.Drawing.Size(169, 27);
             this.labelAvailableProjects.TabIndex = 5;
             this.labelAvailableProjects.Text = "Available Projects";
-            this.labelAvailableProjects.Click += new System.EventHandler(this.labelAvailableProjects_Click);
             // 
             // labelBidAmount
             // 
@@ -117,7 +113,6 @@
             this.labelBidAmount.Size = new System.Drawing.Size(125, 27);
             this.labelBidAmount.TabIndex = 6;
             this.labelBidAmount.Text = "Bid Amount:";
-            this.labelBidAmount.Click += new System.EventHandler(this.labelBidAmount_Click);
             // 
             // labelProposal
             // 
@@ -128,7 +123,6 @@
             this.labelProposal.Size = new System.Drawing.Size(95, 27);
             this.labelProposal.TabIndex = 7;
             this.labelProposal.Text = "Proposal:";
-            this.labelProposal.Click += new System.EventHandler(this.labelProposal_Click);
             // 
             // labelMyBids
             // 
@@ -139,7 +133,6 @@
             this.labelMyBids.Size = new System.Drawing.Size(180, 27);
             this.labelMyBids.TabIndex = 8;
             this.labelMyBids.Text = "My Submitted Bids";
-            this.labelMyBids.Click += new System.EventHandler(this.labelMyBids_Click);
             // 
             // panel1
             // 
@@ -275,7 +268,7 @@
             // FreelancerBids
             // 
             this.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.ClientSize = new System.Drawing.Size(1233, 926);
+            this.ClientSize = new System.Drawing.Size(1302, 998);
             this.Controls.Add(this.label7);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.dgvAvailableProjects);

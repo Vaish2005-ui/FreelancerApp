@@ -157,6 +157,7 @@
             this.label4.Size = new System.Drawing.Size(93, 31);
             this.label4.TabIndex = 3;
             this.label4.Text = "Logout";
+            this.label4.Click += new System.EventHandler(this.label4_Click);
             // 
             // label2
             // 
@@ -186,7 +187,7 @@
             // 
             // FreelancerDashboard
             // 
-            this.ClientSize = new System.Drawing.Size(1260, 569);
+            this.ClientSize = new System.Drawing.Size(1302, 796);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.labelWelcome);
             this.Controls.Add(this.panelStats);

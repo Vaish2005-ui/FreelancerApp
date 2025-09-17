@@ -59,7 +59,7 @@
             this.label9.TabIndex = 6;
             this.label9.Text = "Freelancer";
             // 
-            // label10 (Post Project)
+            // label10
             // 
             this.label10.AutoSize = true;
             this.label10.Font = new System.Drawing.Font("Microsoft YaHei Light", 12F);
@@ -71,7 +71,7 @@
             this.label10.Text = "Post Project";
             this.label10.Click += new System.EventHandler(this.label10_Click);
             // 
-            // label2 (Profile)
+            // label2
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft YaHei Light", 12F);
@@ -83,7 +83,7 @@
             this.label2.Text = "Profile";
             this.label2.Click += new System.EventHandler(this.label2_Click_1);
             // 
-            // label1 (Dashboard)
+            // label1
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft YaHei Light", 12F);
@@ -95,7 +95,7 @@
             this.label1.Text = "Dashboard";
             this.label1.Click += new System.EventHandler(this.label1_Click_1);
             // 
-            // label4 (Logout)
+            // label4
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft YaHei Light", 12F);
@@ -107,28 +107,31 @@
             this.label4.Text = "Logout";
             this.label4.Click += new System.EventHandler(this.label4_Click_1);
             // 
-            // label3 (Theme Label)
+            // label3
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft YaHei Light", 10F);
             this.label3.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.label3.Location = new System.Drawing.Point(1119, 17);
+            this.label3.Location = new System.Drawing.Point(1119, 18);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(75, 27);
             this.label3.TabIndex = 8;
             this.label3.Text = "Theme";
             this.label3.Click += new System.EventHandler(this.label3_Click);
             // 
-            // comboBox1 (Theme Selector)
+            // comboBox1
             // 
+            this.comboBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
             this.comboBox1.FormattingEnabled = true;
-            this.comboBox1.Items.AddRange(new object[] { "Light Mode", "Dark Mode" });
-            this.comboBox1.Location = new System.Drawing.Point(1115, 14);
+            this.comboBox1.Items.AddRange(new object[] {
+            "Light Mode",
+            "Dark Mode"});
+            this.comboBox1.Location = new System.Drawing.Point(1112, 14);
             this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(130, 32);
+            this.comboBox1.Size = new System.Drawing.Size(133, 37);
             this.comboBox1.TabIndex = 12;
             // 
-            // label5 (Welcome)
+            // label5
             // 
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Microsoft YaHei UI", 15F);
@@ -138,7 +141,7 @@
             this.label5.TabIndex = 1;
             this.label5.Text = "Welcome, [Client Username]";
             // 
-            // label6 (Total Projects)
+            // label6
             // 
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Microsoft YaHei Light", 12F);
@@ -148,7 +151,7 @@
             this.label6.TabIndex = 2;
             this.label6.Text = "Total Projects Posted: 0";
             // 
-            // label7 (Active Projects)
+            // label7
             // 
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Microsoft YaHei Light", 12F);
@@ -158,7 +161,7 @@
             this.label7.TabIndex = 3;
             this.label7.Text = "Active Projects: 0";
             // 
-            // label8 (Recent Activity)
+            // label8
             // 
             this.label8.AutoSize = true;
             this.label8.Font = new System.Drawing.Font("Microsoft YaHei UI", 14F);
@@ -168,22 +171,24 @@
             this.label8.TabIndex = 4;
             this.label8.Text = "Recent Activity";
             // 
-            // listBox1 (Activity Log)
+            // listBox1
             // 
             this.listBox1.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.listBox1.FormattingEnabled = true;
-            this.listBox1.ItemHeight = 31;
-            this.listBox1.Items.AddRange(new object[] { "-Logged in at 10:00 AM", "-Posted project 'Website Design'" });
+            this.listBox1.ItemHeight = 20;
+            this.listBox1.Items.AddRange(new object[] {
+            "-Logged in at 10:00 AM",
+            "-Posted project \'Website Design\'"});
             this.listBox1.Location = new System.Drawing.Point(41, 413);
             this.listBox1.Name = "listBox1";
-            this.listBox1.Size = new System.Drawing.Size(607, 155);
+            this.listBox1.Size = new System.Drawing.Size(607, 140);
             this.listBox1.TabIndex = 5;
             // 
             // ClientDashboard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1263, 569);
+            this.ClientSize = new System.Drawing.Size(1302, 796);
             this.Controls.Add(this.listBox1);
             this.Controls.Add(this.label8);
             this.Controls.Add(this.label7);
@@ -197,6 +202,7 @@
             this.panel1.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
+
         }
 
         #endregion
