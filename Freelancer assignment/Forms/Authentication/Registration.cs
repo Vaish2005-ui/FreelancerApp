@@ -18,13 +18,12 @@ namespace Freelancer
         {
             InitializeComponent();
             InitializeMongoDB();
+            usersCollection = MongoDBHelper.GetUsersCollection();
         }
 
         private void InitializeMongoDB()
         {
-            var client = new MongoClient("mongodb://localhost:27017");
-            var database = client.GetDatabase("freelancer");
-            usersCollection = database.GetCollection<AppUser>("vaishnavi");
+            
         }
 
         private async void button1_Click(object sender, EventArgs e)
@@ -125,6 +124,11 @@ namespace Freelancer
         }
 
         private void radioButton2_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void Registration_Load(object sender, EventArgs e)
         {
 
         }

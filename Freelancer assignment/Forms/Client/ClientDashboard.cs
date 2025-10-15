@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Drawing;
+using System.IO;
 using System.Linq;
-using System.Reflection.Emit;
 using System.Windows.Forms;
-
-using Freelancer_assignment.model;
 using Freelancer.forms.client;
+using MongoDB.Driver;
+using System.Collections.Generic;
 
 namespace Freelancer.forms.client
 {
@@ -18,85 +18,68 @@ namespace Freelancer.forms.client
             InitializeComponent();
             username = user;
         }
-        public class Project
-        {
-            public string ClientName { get; set; }
-            public string ProjectName { get; set; }
-           
-        }
-
 
         private void ClientDashboard_Load(object sender, EventArgs e)
         {
             label5.Text = $"Welcome, {username}";
 
-            comboBox1.Items.Clear();
-            comboBox1.Items.Add("Light Mode");
-            comboBox1.Items.Add("Dark Mode");
-            comboBox1.SelectedIndex = 0;
-
-            comboBox1.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
+            // ✅ Load profile picture
+            LoadProfilePicture();
 
             UpdateProjectStats();
         }
 
+        private void LoadProfilePicture()
+        {
+            var clientsCollection = MongoDBHelper.GetClientsCollection(); 
+            var client = clientsCollection.Find(c => c.Username == username).FirstOrDefault();
+
+            if (client != null && client.ProfilePicture != null)
+            {
+                using (MemoryStream ms = new MemoryStream(client.ProfilePicture))
+                {
+                    pictureBox9.Image = Image.FromStream(ms);
+                }
+            }
+        }
+
         private void UpdateProjectStats()
         {
-            var allProjects = ProjectRepository.GetAllProjects()
-                .Where(p => p.ClientName == username)
-                .ToList();
+            // Fetch projects for this client from MongoDB
+            var projectsCollection = MongoDBHelper.GetProjectsCollection();
+            var allProjects = projectsCollection.Find(p => p.ClientUsername == username).ToList();
 
             int totalProjects = allProjects.Count;
             int activeProjects = allProjects.Count(p => p.Status == "Active");
 
             label6.Text = $"Total Projects Posted: {totalProjects}";
             label7.Text = $"Active Projects: {activeProjects}";
-        }
 
-        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            string theme = comboBox1.SelectedItem.ToString();
-            if (theme == "Dark Mode")
-                ApplyTheme(Color.FromArgb(45, 45, 48), Color.White, Color.FromArgb(30, 30, 30));
-            else
-                ApplyTheme(Color.White, Color.Black, Color.White);
-        }
+            // Fetch activities for this client
+            var activitiesCollection = MongoDBHelper.GetActivitiesCollection();
+            var recentActivities = activitiesCollection
+                .Find(a => a.ClientUsername == username)
+                .SortByDescending(a => a.Timestamp)
+                .Limit(5)
+                .ToList();
 
-        private void ApplyTheme(Color formBackColor, Color foreColor, Color inputBackColor)
-        {
-            this.BackColor = formBackColor;
-            foreach (Control ctrl in this.Controls)
-                ApplyThemeToControl(ctrl, formBackColor, foreColor, inputBackColor);
-        }
-
-        private void ApplyThemeToControl(Control ctrl, Color formBackColor, Color foreColor, Color inputBackColor)
-        {
-            if (ctrl is TextBox || ctrl is ListBox || ctrl is ComboBox)
+            listBox1.Items.Clear();
+            foreach (var act in recentActivities)
             {
-                ctrl.BackColor = inputBackColor;
-                ctrl.ForeColor = foreColor;
+                listBox1.Items.Add($"[{act.Timestamp:hh:mm tt}] {act.Action}");
             }
-            else
-            {
-                ctrl.BackColor = formBackColor;
-                ctrl.ForeColor = foreColor;
-            }
-
-            foreach (Control child in ctrl.Controls)
-                ApplyThemeToControl(child, formBackColor, foreColor, inputBackColor);
-
-            ctrl.Refresh();
         }
 
         private void label10_Click(object sender, EventArgs e)
         {
-            PostProject postProjectForm = new PostProject(username);
-            postProjectForm.Show();
+            ClientProject clientProject = new ClientProject(username);
+            clientProject.Show();
             this.Hide();
         }
 
         private void label2_Click_1(object sender, EventArgs e)
         {
+            // Open ClientProfile
             ClientProfile profileForm = new ClientProfile(username);
             profileForm.Show();
             this.Hide();
@@ -104,6 +87,7 @@ namespace Freelancer.forms.client
 
         private void label4_Click_1(object sender, EventArgs e)
         {
+            // Logout
             Login loginForm = new Login();
             loginForm.Show();
             this.Hide();
@@ -116,9 +100,40 @@ namespace Freelancer.forms.client
 
         private void label3_Click(object sender, EventArgs e)
         {
-            
+            ClientProject clientProjectForm = new ClientProject(username);
+            clientProjectForm.Show();
+            this.Hide();
         }
 
-       
+        private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label20_Click(object sender, EventArgs e)
+        {
+            ClientProfile profileForm = new ClientProfile(username);
+            profileForm.Show();
+            this.Hide();
+        }
+
+        private void label16_Click(object sender, EventArgs e)
+        {
+            Login loginForm = new Login();
+            loginForm.Show();
+            this.Hide();
+        }
+
+        private void pictureBox9_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label18_Click(object sender, EventArgs e)
+        {
+            ClientProject clientProject = new ClientProject(username);
+            clientProject.Show();
+            this.Hide();
+        }
     }
 }

@@ -1,15 +1,12 @@
-﻿using System;
-using System.Windows.Forms;
-using Freelancer.forms.freelancer;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
-
-namespace Freelancer.forms.client
+﻿namespace Freelancer.forms.freelancer
 {
-    partial class AddPortfolioItem
+    partial class AddPortfolio
     {
         private System.ComponentModel.IContainer components = null;
-        private string username;
 
+        /// <summary>
+        /// Clean up resources
+        /// </summary>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -19,248 +16,202 @@ namespace Freelancer.forms.client
             base.Dispose(disposing);
         }
 
+        #region Windows Form Designer generated code
+
         private void InitializeComponent()
         {
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.buttonApply = new System.Windows.Forms.Button();
-            this.buttonRefresh = new System.Windows.Forms.Button();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.label6 = new System.Windows.Forms.Label();
-            this.label5 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
-            this.comboBox1 = new System.Windows.Forms.ComboBox();
-            this.label9 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
-            this.label1 = new System.Windows.Forms.Label();
+            this.lblTitle = new System.Windows.Forms.Label();
+            this.txtTitle = new System.Windows.Forms.TextBox();
+            this.lblDescription = new System.Windows.Forms.Label();
+            this.txtDescription = new System.Windows.Forms.TextBox();
+            this.lblTech = new System.Windows.Forms.Label();
+            this.txtTech = new System.Windows.Forms.TextBox();
+            this.lblLink = new System.Windows.Forms.Label();
+            this.txtLink = new System.Windows.Forms.TextBox();
+            this.btnUpload = new System.Windows.Forms.Button();
+            this.picPreview = new System.Windows.Forms.PictureBox();
+            this.btnSave = new System.Windows.Forms.Button();
+            this.listBoxImages = new System.Windows.Forms.ListBox();
             this.label7 = new System.Windows.Forms.Label();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
-            this.panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picPreview)).BeginInit();
             this.SuspendLayout();
             // 
-            // dataGridView1
+            // lblTitle
             // 
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(40, 177);
-            this.dataGridView1.MultiSelect = false;
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.RowHeadersWidth = 62;
-            this.dataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dataGridView1.Size = new System.Drawing.Size(800, 350);
-            this.dataGridView1.TabIndex = 0;
+            this.lblTitle.AutoSize = true;
+            this.lblTitle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(235)))), ((int)(((byte)(225)))));
+            this.lblTitle.Font = new System.Drawing.Font("Microsoft YaHei", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(68)))), ((int)(((byte)(98)))), ((int)(((byte)(74)))));
+            this.lblTitle.Location = new System.Drawing.Point(280, 142);
+            this.lblTitle.Name = "lblTitle";
+            this.lblTitle.Size = new System.Drawing.Size(156, 31);
+            this.lblTitle.TabIndex = 0;
+            this.lblTitle.Text = "Project Title:";
             // 
-            // buttonApply
+            // txtTitle
             // 
-            this.buttonApply.Font = new System.Drawing.Font("Microsoft YaHei Light", 12F);
-            this.buttonApply.Location = new System.Drawing.Point(40, 558);
-            this.buttonApply.Name = "buttonApply";
-            this.buttonApply.Size = new System.Drawing.Size(144, 53);
-            this.buttonApply.TabIndex = 1;
-            this.buttonApply.Text = "Apply";
+            this.txtTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(68)))), ((int)(((byte)(98)))), ((int)(((byte)(74)))));
+            this.txtTitle.Location = new System.Drawing.Point(442, 142);
+            this.txtTitle.Name = "txtTitle";
+            this.txtTitle.Size = new System.Drawing.Size(300, 39);
+            this.txtTitle.TabIndex = 1;
             // 
-            // buttonRefresh
+            // lblDescription
             // 
-            this.buttonRefresh.Font = new System.Drawing.Font("Microsoft YaHei Light", 12F);
-            this.buttonRefresh.Location = new System.Drawing.Point(228, 558);
-            this.buttonRefresh.Name = "buttonRefresh";
-            this.buttonRefresh.Size = new System.Drawing.Size(132, 53);
-            this.buttonRefresh.TabIndex = 2;
-            this.buttonRefresh.Text = "Refresh Projects";
+            this.lblDescription.AutoSize = true;
+            this.lblDescription.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(235)))), ((int)(((byte)(225)))));
+            this.lblDescription.Font = new System.Drawing.Font("Microsoft YaHei", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblDescription.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(68)))), ((int)(((byte)(98)))), ((int)(((byte)(74)))));
+            this.lblDescription.Location = new System.Drawing.Point(284, 192);
+            this.lblDescription.Name = "lblDescription";
+            this.lblDescription.Size = new System.Drawing.Size(150, 31);
+            this.lblDescription.TabIndex = 2;
+            this.lblDescription.Text = "Description:";
             // 
-            // panel1
+            // txtDescription
             // 
-            this.panel1.BackColor = System.Drawing.SystemColors.HighlightText;
-            this.panel1.Controls.Add(this.label6);
-            this.panel1.Controls.Add(this.label5);
-            this.panel1.Controls.Add(this.label3);
-            this.panel1.Controls.Add(this.comboBox1);
-            this.panel1.Controls.Add(this.label9);
-            this.panel1.Controls.Add(this.label4);
-            this.panel1.Controls.Add(this.label2);
-            this.panel1.Controls.Add(this.label1);
-            this.panel1.Location = new System.Drawing.Point(-1, -2);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1353, 59);
-            this.panel1.TabIndex = 7;
-            this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
+            this.txtDescription.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(68)))), ((int)(((byte)(98)))), ((int)(((byte)(74)))));
+            this.txtDescription.Location = new System.Drawing.Point(442, 192);
+            this.txtDescription.Multiline = true;
+            this.txtDescription.Name = "txtDescription";
+            this.txtDescription.Size = new System.Drawing.Size(300, 80);
+            this.txtDescription.TabIndex = 3;
             // 
-            // label6
+            // lblTech
             // 
-            this.label6.AutoSize = true;
-            this.label6.BackColor = System.Drawing.SystemColors.InactiveBorder;
-            this.label6.Font = new System.Drawing.Font("Microsoft YaHei Light", 12F);
-            this.label6.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.label6.Location = new System.Drawing.Point(482, 15);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(194, 31);
-            this.label6.TabIndex = 13;
-            this.label6.Text = "Available Project";
-            this.label6.Click += new System.EventHandler(this.label6_Click);
+            this.lblTech.AutoSize = true;
+            this.lblTech.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(235)))), ((int)(((byte)(225)))));
+            this.lblTech.Font = new System.Drawing.Font("Microsoft YaHei", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTech.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(68)))), ((int)(((byte)(98)))), ((int)(((byte)(74)))));
+            this.lblTech.Location = new System.Drawing.Point(205, 292);
+            this.lblTech.Name = "lblTech";
+            this.lblTech.Size = new System.Drawing.Size(237, 31);
+            this.lblTech.TabIndex = 4;
+            this.lblTech.Text = "Technologies Used:";
             // 
-            // label5
+            // txtTech
             // 
-            this.label5.AutoSize = true;
-            this.label5.BackColor = System.Drawing.SystemColors.InactiveBorder;
-            this.label5.Font = new System.Drawing.Font("Microsoft YaHei Light", 12F);
-            this.label5.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.label5.Location = new System.Drawing.Point(720, 17);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(135, 31);
-            this.label5.TabIndex = 9;
-            this.label5.Text = "Dashboard";
-            this.label5.Click += new System.EventHandler(this.label5_Click);
+            this.txtTech.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(68)))), ((int)(((byte)(98)))), ((int)(((byte)(74)))));
+            this.txtTech.Location = new System.Drawing.Point(442, 292);
+            this.txtTech.Name = "txtTech";
+            this.txtTech.Size = new System.Drawing.Size(300, 39);
+            this.txtTech.TabIndex = 5;
             // 
-            // label3
+            // lblLink
             // 
-            this.label3.AutoSize = true;
-            this.label3.BackColor = System.Drawing.SystemColors.InactiveBorder;
-            this.label3.Font = new System.Drawing.Font("Microsoft YaHei Light", 10F);
-            this.label3.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.label3.Location = new System.Drawing.Point(1119, 17);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(75, 27);
-            this.label3.TabIndex = 8;
-            this.label3.Text = "Theme";
+            this.lblLink.AutoSize = true;
+            this.lblLink.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(235)))), ((int)(((byte)(225)))));
+            this.lblLink.Font = new System.Drawing.Font("Microsoft YaHei", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblLink.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(68)))), ((int)(((byte)(98)))), ((int)(((byte)(74)))));
+            this.lblLink.Location = new System.Drawing.Point(280, 342);
+            this.lblLink.Name = "lblLink";
+            this.lblLink.Size = new System.Drawing.Size(153, 31);
+            this.lblLink.TabIndex = 6;
+            this.lblLink.Text = "Project Link:";
             // 
-            // comboBox1
+            // txtLink
             // 
-            this.comboBox1.BackColor = System.Drawing.SystemColors.InactiveBorder;
-            this.comboBox1.Font = new System.Drawing.Font("Microsoft YaHei Light", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.comboBox1.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.comboBox1.FormattingEnabled = true;
-            this.comboBox1.ItemHeight = 24;
-            this.comboBox1.Items.AddRange(new object[] {
-            "Light Mode",
-            "Dark Mode"});
-            this.comboBox1.Location = new System.Drawing.Point(1115, 14);
-            this.comboBox1.Margin = new System.Windows.Forms.Padding(6, 8, 3, 8);
-            this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(130, 32);
-            this.comboBox1.TabIndex = 12;
+            this.txtLink.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(68)))), ((int)(((byte)(98)))), ((int)(((byte)(74)))));
+            this.txtLink.Location = new System.Drawing.Point(442, 342);
+            this.txtLink.Name = "txtLink";
+            this.txtLink.Size = new System.Drawing.Size(300, 39);
+            this.txtLink.TabIndex = 7;
             // 
-            // label9
+            // btnUpload
             // 
-            this.label9.AutoSize = true;
-            this.label9.Font = new System.Drawing.Font("Mistral", 10F);
-            this.label9.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.label9.Location = new System.Drawing.Point(27, 19);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(76, 23);
-            this.label9.TabIndex = 6;
-            this.label9.Text = "Freelancer";
+            this.btnUpload.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(235)))), ((int)(((byte)(225)))));
+            this.btnUpload.Font = new System.Drawing.Font("Microsoft YaHei", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnUpload.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(68)))), ((int)(((byte)(98)))), ((int)(((byte)(74)))));
+            this.btnUpload.Location = new System.Drawing.Point(321, 590);
+            this.btnUpload.Name = "btnUpload";
+            this.btnUpload.Size = new System.Drawing.Size(134, 43);
+            this.btnUpload.TabIndex = 8;
+            this.btnUpload.Text = "Upload Image";
+            this.btnUpload.UseVisualStyleBackColor = false;
+            this.btnUpload.Click += new System.EventHandler(this.btnUpload_Click_1);
             // 
-            // label4
+            // picPreview
             // 
-            this.label4.AutoSize = true;
-            this.label4.BackColor = System.Drawing.SystemColors.InactiveBorder;
-            this.label4.Font = new System.Drawing.Font("Microsoft YaHei Light", 12F);
-            this.label4.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.label4.Location = new System.Drawing.Point(982, 13);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(93, 31);
-            this.label4.TabIndex = 3;
-            this.label4.Text = "Logout";
-            this.label4.Click += new System.EventHandler(this.label4_Click);
+            this.picPreview.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.picPreview.Location = new System.Drawing.Point(355, 392);
+            this.picPreview.Name = "picPreview";
+            this.picPreview.Size = new System.Drawing.Size(458, 165);
+            this.picPreview.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.picPreview.TabIndex = 9;
+            this.picPreview.TabStop = false;
+            this.picPreview.Click += new System.EventHandler(this.picPreview_Click);
             // 
-            // label2
+            // btnSave
             // 
-            this.label2.AutoSize = true;
-            this.label2.BackColor = System.Drawing.SystemColors.InactiveBorder;
-            this.label2.Font = new System.Drawing.Font("Microsoft YaHei Light", 12F);
-            this.label2.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.label2.Location = new System.Drawing.Point(264, 17);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(82, 31);
-            this.label2.TabIndex = 1;
-            this.label2.Text = "Profile";
-            this.label2.Click += new System.EventHandler(this.label2_Click);
+            this.btnSave.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(235)))), ((int)(((byte)(225)))));
+            this.btnSave.Font = new System.Drawing.Font("Microsoft YaHei", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSave.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(68)))), ((int)(((byte)(98)))), ((int)(((byte)(74)))));
+            this.btnSave.Location = new System.Drawing.Point(683, 590);
+            this.btnSave.Name = "btnSave";
+            this.btnSave.Size = new System.Drawing.Size(130, 43);
+            this.btnSave.TabIndex = 10;
+            this.btnSave.Text = "Save Project";
+            this.btnSave.UseVisualStyleBackColor = false;
+            this.btnSave.Click += new System.EventHandler(this.btnSave_Click_1);
             // 
-            // label1
+            // listBoxImages
             // 
-            this.label1.AutoSize = true;
-            this.label1.BackColor = System.Drawing.SystemColors.InactiveBorder;
-            this.label1.Font = new System.Drawing.Font("Microsoft YaHei Light", 12F);
-            this.label1.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.label1.Location = new System.Drawing.Point(389, 17);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(58, 31);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "Bids";
-            this.label1.Click += new System.EventHandler(this.label1_Click);
+            this.listBoxImages.Location = new System.Drawing.Point(120, 220);
+            this.listBoxImages.Name = "listBoxImages";
+            this.listBoxImages.Size = new System.Drawing.Size(140, 95);
+            this.listBoxImages.TabIndex = 0;
             // 
             // label7
             // 
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Microsoft YaHei", 16F, System.Drawing.FontStyle.Bold);
-            this.label7.Location = new System.Drawing.Point(42, 91);
+            this.label7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(68)))), ((int)(((byte)(98)))), ((int)(((byte)(74)))));
+            this.label7.Location = new System.Drawing.Point(37, 56);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(288, 42);
-            this.label7.TabIndex = 11;
-            this.label7.Text = "Available Project";
-            this.label7.Click += new System.EventHandler(this.label7_Click);
+            this.label7.Size = new System.Drawing.Size(320, 42);
+            this.label7.TabIndex = 12;
+            this.label7.Text = "Add Portfolio Item";
             // 
-            // AddPortfolioItem
+            // AddPortfolio
             // 
-            this.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.ClientSize = new System.Drawing.Size(1302, 796);
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(235)))), ((int)(((byte)(225)))));
+            this.ClientSize = new System.Drawing.Size(1135, 645);
             this.Controls.Add(this.label7);
-            this.Controls.Add(this.panel1);
-            this.Controls.Add(this.dataGridView1);
-            this.Controls.Add(this.buttonApply);
-            this.Controls.Add(this.buttonRefresh);
-            this.Name = "AddPortfolioItem";
-            this.Text = "Available Projects";
-            this.Load += new System.EventHandler(this.AvailableProjects_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
+            this.Controls.Add(this.btnSave);
+            this.Controls.Add(this.picPreview);
+            this.Controls.Add(this.btnUpload);
+            this.Controls.Add(this.txtLink);
+            this.Controls.Add(this.lblLink);
+            this.Controls.Add(this.txtTech);
+            this.Controls.Add(this.lblTech);
+            this.Controls.Add(this.txtDescription);
+            this.Controls.Add(this.lblDescription);
+            this.Controls.Add(this.txtTitle);
+            this.Controls.Add(this.lblTitle);
+            this.Font = new System.Drawing.Font("Microsoft YaHei", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(68)))), ((int)(((byte)(98)))), ((int)(((byte)(74)))));
+            this.Name = "AddPortfolio";
+            this.Text = "Add Portfolio Project";
+            ((System.ComponentModel.ISupportInitialize)(this.picPreview)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
-        private System.Windows.Forms.DataGridView dataGridView1;
-        private System.Windows.Forms.Button buttonApply;
-        private System.Windows.Forms.Button buttonRefresh;
-        private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.Label label3;
-        
-        private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Label label1;
+        #endregion
+
+        private System.Windows.Forms.Label lblTitle;
+        private System.Windows.Forms.TextBox txtTitle;
+        private System.Windows.Forms.Label lblDescription;
+        private System.Windows.Forms.TextBox txtDescription;
+        private System.Windows.Forms.Label lblTech;
+        private System.Windows.Forms.TextBox txtTech;
+        private System.Windows.Forms.Label lblLink;
+        private System.Windows.Forms.TextBox txtLink;
+        private System.Windows.Forms.Button btnUpload;
+        private System.Windows.Forms.PictureBox picPreview;
+        private System.Windows.Forms.Button btnSave;
+        private System.Windows.Forms.ListBox listBoxImages;
         private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.TextBox textBox2;
-        private System.Windows.Forms.TextBox textBox3;
-        
-
-
-        private System.Windows.Forms.PictureBox pictureBox1;
-
-       
-        private void label2_Click(object sender, EventArgs e) 
-        {
-            FreelancerProfile profile = new FreelancerProfile();
-            profile.Show();
-            this.Hide();
-        }
-       
-        private void label5_Click(object sender, EventArgs e) 
-        {
-            FreelancerDashboard dashboard = new FreelancerDashboard(username);
-            dashboard.Show();
-            this.Hide();
-        }
-        private void label6_Click(object sender, EventArgs e) 
-        {
-            AvailableProjects availableProjects = new AvailableProjects();
-            availableProjects.Show();
-            this.Hide();
-        }
-        private void panel1_Paint(object sender, PaintEventArgs e) { }
-        private void AvailableProjects_Load(object sender, EventArgs e) { }
-
     }
 }

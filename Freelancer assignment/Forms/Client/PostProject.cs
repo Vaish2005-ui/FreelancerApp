@@ -1,6 +1,10 @@
 ﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
+using MongoDB.Driver;
+using Freelancer.forms.freelancer;
+using Freelancer_assignment.Model;
+
 
 namespace Freelancer.forms.client
 {
@@ -14,29 +18,7 @@ namespace Freelancer.forms.client
             username = user;
         }
 
-        private void comboBoxTheme_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (comboBoxTheme.SelectedItem == null)
-            {
-                MessageBox.Show("Please select a theme.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-            string theme = comboBoxTheme.SelectedItem.ToString();
-            if (theme == "Dark")
-                ApplyTheme(Color.FromArgb(45, 45, 48), Color.White);
-            else
-                ApplyTheme(Color.White, Color.Black);
-        }
 
-        private void ApplyTheme(Color backColor, Color foreColor)
-        {
-            this.BackColor = backColor;
-            foreach (Control ctrl in this.Controls)
-            {
-                ctrl.BackColor = backColor;
-                ctrl.ForeColor = foreColor;
-            }
-        }
 
         private void buttonSubmit_Click(object sender, EventArgs e)
         {
@@ -48,8 +30,7 @@ namespace Freelancer.forms.client
                 return;
             }
 
-            decimal budget;
-            if (!decimal.TryParse(textBoxBudget.Text, out budget))
+            if (!decimal.TryParse(textBoxBudget.Text, out decimal budget))
             {
                 MessageBox.Show("Invalid budget.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -63,23 +44,29 @@ namespace Freelancer.forms.client
                 Budget = budget,
                 Deadline = dateTimePickerDeadline.Value,
                 Category = comboBoxCategory.SelectedItem?.ToString() ?? "General",
-                Status = "Active"
+                Status = "Active",
+                CreatedAt = DateTime.Now
             };
 
-            ProjectRepository.AddProject(project);
+            try
+            {
+                var projectsCollection = MongoDBHelper.GetProjectsCollection();
+                projectsCollection.InsertOne(project);
 
-            MessageBox.Show("Project posted successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            this.Close();
+                MessageBox.Show("Project posted successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                PostProject postProjectForm = new PostProject(username);
+                postProjectForm.Show();
+                this.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error saving project: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void buttonCancel_Click(object sender, EventArgs e)
         {
             this.Close();
-        }
-
-        private void labelDeadline_Click(object sender, EventArgs e)
-        {
-
         }
 
         private void label2_Click(object sender, EventArgs e)
@@ -108,9 +95,18 @@ namespace Freelancer.forms.client
             this.Hide();
         }
 
-        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        
+        private void label1_Click_1(object sender, EventArgs e)
+        {
+            ClientProject clientProject = new ClientProject(username);
+            clientProject.Show();
+            this.Hide();
+        }
+
+        private void PostProject_Load(object sender, EventArgs e)
         {
 
         }
     }
 }
+    

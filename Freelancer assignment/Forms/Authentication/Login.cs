@@ -16,13 +16,12 @@ namespace Freelancer
         {
             InitializeComponent();
             InitializeMongoDB();
+            usersCollection = MongoDBHelper.GetUsersCollection();
         }
 
         private void InitializeMongoDB()
         {
-            var client = new MongoClient("mongodb://localhost:27017");
-            var database = client.GetDatabase("freelancer");
-            usersCollection = database.GetCollection<AppUser>("vaishnavi");
+            
         }
 
         private async void button1_Click(object sender, EventArgs e)
@@ -35,7 +34,7 @@ namespace Freelancer
                 MessageBox.Show("Username and Password cannot be empty.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-
+            // Used hashed password
             string passwordHash = ComputeHash(password);
 
             var filter = Builders<AppUser>.Filter.Eq(u => u.Username, username) &
@@ -83,6 +82,11 @@ namespace Freelancer
             ResetPassword resetPassword = new ResetPassword();
             resetPassword.Show();
             this.Hide();
+        }
+
+        private void Login_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

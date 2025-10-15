@@ -1,23 +1,26 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using System.Windows.Forms;
-using Freelancer;
+using Freelancer.Repository;
+using MongoDB.Driver;
+using Freelancer.forms;   // so Login.cs is recognized
 
-namespace Freelancer_assignment
+namespace Freelancer
 {
-    internal static class Program
+    static class Program
     {
-        /// <summary>
-        /// The main entry point for the application.
-        /// </summary>
         [STAThread]
         static void Main()
         {
+            var client = new MongoClient("mongodb+srv://freelancerAdmin:<ggeD0P8mc6gbg11t>@cluster0.jqodogb.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0");
+            var database = client.GetDatabase("freelancer");
+
+            IUserRepository userRepo = new MongoUserRepository(database);
+            IProjectRepository projectRepo = new MongoProjectRepository(database);
+            IBidRepository bidRepo = new MongoBidRepository(database);
+
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Login());
+            Application.Run(new Login()); // inject IUserRepository
         }
     }
 }

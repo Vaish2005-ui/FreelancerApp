@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Drawing;
+using System.Linq;
 using System.Windows.Forms;
-using Freelancer.forms.freelancer;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
+using MongoDB.Driver;
+using Freelancer.forms.client;
+using Freelancer_assignment.Model;
+
 
 namespace Freelancer.forms.freelancer
 {
@@ -11,26 +13,24 @@ namespace Freelancer.forms.freelancer
     {
         private string username;
 
-        public AvailableProjects()
+        public AvailableProjects(string user)
         {
             InitializeComponent();
+            username = user;
+            InitializeDataGridView();
             LoadAvailableProjects();
-            this.username = username;
         }
 
         private void AvailableProjects_Load(object sender, EventArgs e)
         {
-            InitializeDataGridView();
-            LoadSampleProjects();
+
         }
+
         private void LoadAvailableProjects()
         {
-            comboBox1.Items.Clear();
-            comboBox1.Items.Add("Light");
-            comboBox1.Items.Add("Dark");
-            comboBox1.SelectedIndex = 0;
-            comboBox1_SelectedIndexChanged(null, null);
+            LoadProjectsFromDB();
         }
+
         private void InitializeDataGridView()
         {
             dataGridView1.Columns.Clear();
@@ -38,48 +38,30 @@ namespace Freelancer.forms.freelancer
             dataGridView1.Columns.Add("Description", "Description");
             dataGridView1.Columns.Add("Budget", "Budget");
             dataGridView1.Columns.Add("Deadline", "Deadline");
-
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         }
-        private void LoadSampleProjects()
-        {
-            dataGridView1.Rows.Clear();
-            dataGridView1.Rows.Add("Website Development", "Build a responsive website", "$1000", "2025-10-15");
-            dataGridView1.Rows.Add("Mobile App Design", "Design UI/UX for mobile app", "$800", "2025-11-01");
-            dataGridView1.Rows.Add("Logo Design", "Create a professional logo", "$200", "2025-10-20");
-        }
-        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            string selectedTheme = comboBox1.SelectedItem.ToString();
 
-            if (selectedTheme == "Dark")
-                ApplyTheme(Color.FromArgb(45, 45, 48), Color.White, Color.FromArgb(30, 30, 30));
-            else
-                ApplyTheme(Color.White, Color.Black, Color.White);
-        }
-        private void ApplyTheme(Color formBackColor, Color foreColor, Color inputBackColor)
+        private void LoadProjectsFromDB()
         {
-            this.BackColor = formBackColor;
-            foreach (Control ctrl in this.Controls)
-                ApplyThemeToControl(ctrl, formBackColor, foreColor, inputBackColor);
-        }
-
-        private void ApplyThemeToControl(Control ctrl, Color formBackColor, Color foreColor, Color inputBackColor)
-        {
-            if (ctrl is System.Windows.Forms.TextBox || ctrl is System.Windows.Forms.ComboBox || ctrl is System.Windows.Forms.DataGridView)
+            try
             {
-                ctrl.BackColor = inputBackColor;
-                ctrl.ForeColor = foreColor;
-            }
-            else
-            {
-                ctrl.BackColor = formBackColor;
-                ctrl.ForeColor = foreColor;
-            }
+                var projectsCollection = MongoDBHelper.GetProjectsCollection();
+                var projects = projectsCollection.Find(p => p.Status == "Active").ToList();
 
-            foreach (Control child in ctrl.Controls)
-                ApplyThemeToControl(child, formBackColor, foreColor, inputBackColor);
+                dataGridView1.Rows.Clear();
+                foreach (var project in projects)
+                {
+                    dataGridView1.Rows.Add(project.ProjectName, project.Description, project.Budget, project.Deadline.ToShortDateString());
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error loading projects: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
+
+        
+
         private void buttonApply_Click(object sender, EventArgs e)
         {
             if (dataGridView1.SelectedRows.Count == 0)
@@ -89,30 +71,53 @@ namespace Freelancer.forms.freelancer
             }
 
             string projectName = dataGridView1.SelectedRows[0].Cells["ProjectName"].Value.ToString();
-            MessageBox.Show($"You have applied for project: {projectName}", "Applied Successfully", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            try
+            {
+                var bidsCollection = MongoDBHelper.GetBidsCollection();
+                var bid = new Bid
+                {
+                    ProjectName = projectName,
+                    FreelancerUsername = username,
+                    BidAmount = 0,
+                    Proposal = "Pending proposal",
+                    CreatedAt = DateTime.Now
+                };
+                bidsCollection.InsertOne(bid);
+
+                MessageBox.Show($"You have applied for project: {projectName}", "Applied Successfully", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error submitting bid: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
+
         private void buttonRefresh_Click(object sender, EventArgs e)
         {
-            LoadSampleProjects();
+            LoadProjectsFromDB();
             MessageBox.Show("Project list refreshed!", "Refresh Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
+
         private void label2_Click(object sender, EventArgs e)
         {
             this.Hide();
-            FreelancerProfile profile = new FreelancerProfile();
+            FreelancerProfile profile = new FreelancerProfile(username);
             profile.Show();
         }
+
         private void label1_Click(object sender, EventArgs e)
         {
             this.Hide();
-            string Username = "";
-            FreelancerBids freelancerBids = new FreelancerBids(Username);
-            freelancerBids.Show();
+            var bidsForm = new FreelancerBids(username);
+            bidsForm.Show();
         }
+
         private void label6_Click(object sender, EventArgs e)
         {
             MessageBox.Show("Already on Available Project.", "Info", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
+
         private void label5_Click(object sender, EventArgs e)
         {
             FreelancerDashboard dashboard = new FreelancerDashboard(username);
@@ -122,17 +127,21 @@ namespace Freelancer.forms.freelancer
 
         private void label4_Click(object sender, EventArgs e)
         {
-            Login login = new Login();  
+            Login login = new Login();
             login.Show();
             this.Hide();
         }
-        private void panel1_Paint(object sender, PaintEventArgs e)
-        {
 
-        }
+       
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 
         }
+
+        private void pictureBox5_Click(object sender, EventArgs e)
+        {
+
+        }
     }
+    
 }
